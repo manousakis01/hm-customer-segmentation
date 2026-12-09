@@ -1,0 +1,7 @@
+segment,customers,share_pct,days_since_last,online_pct,came_back_12w_pct,bought_trousers_or_shoes_12w_pct,jaccard,decision,reason
+"Recent online shoppers, tops + extras",4778,20.56,26.0,91.66,35.71,9.02,0.98,Keep,App and web: 'complete the look' trousers next to the tops in their basket
+Recent store shoppers,4077,17.55,21.0,16.32,48.2,12.73,0.99,Keep,"Club-app coupon on trousers and shoes, redeemable in store"
+"Recent online shoppers, tops only",3709,15.96,36.0,93.62,31.92,9.27,0.98,Keep,"Email with outfits built around the tops they bought, free delivery on a first pair of trousers or shoes"
+"Lapsing online shoppers, tops + extras",3920,16.87,108.0,92.22,26.22,7.02,0.98,Knock out,"Last visit 108 days ago (median); only 26% came back at all. A win-back problem, not a cross-sell one"
+Lapsing store shoppers,3596,15.48,138.0,10.62,32.26,8.82,1.0,Knock out,"Last visit 138 days ago (median); only 32% came back at all. A win-back problem, not a cross-sell one"
+"Lapsing online shoppers, tops only",3156,13.58,125.0,92.79,22.02,6.24,0.98,Knock out,"Last visit 125 days ago (median); only 22% came back at all. A win-back problem, not a cross-sell one"

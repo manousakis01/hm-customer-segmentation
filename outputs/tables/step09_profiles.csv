@@ -1,0 +1,8 @@
+group,segment,customers,share_pct,trips_per_month,items_per_trip,price_index,online_pct,non_top_items_pct,days_since_last,tenure_days,age,ladieswear_pct,divided_pct,menswear_pct,kids_pct,main_top_type,club_active_pct,fashion_news_pct,came_back_12w_pct,bought_trousers_or_shoes_12w_pct,bought_trousers_12w_pct,bought_shoes_12w_pct,jaccard
+0,"Recent online shoppers, tops + extras",4778,20.56,0.36,2.67,0.85,91.66,71.01,26.0,340.0,24.0,79.97,12.75,3.95,0.97,Sweater,93.62,34.01,35.71,9.02,7.97,1.42,0.98
+3,Recent store shoppers,4077,17.55,0.34,2.0,0.73,16.32,46.56,21.0,376.0,27.0,71.87,16.22,7.7,1.37,Sweater,99.93,42.7,48.2,12.73,11.58,1.67,0.99
+1,"Recent online shoppers, tops only",3709,15.96,0.42,2.33,0.78,93.62,13.9,36.0,218.0,28.0,58.81,28.05,8.88,1.33,T-shirt,91.29,34.78,31.92,9.27,8.41,1.27,0.98
+5,"Lapsing online shoppers, tops + extras",3920,16.87,0.24,2.5,0.86,92.22,66.26,108.0,415.0,27.0,76.25,14.32,4.72,1.56,Sweater,90.94,28.62,26.22,7.02,6.17,1.05,0.98
+2,Lapsing store shoppers,3596,15.48,0.26,2.0,0.79,10.62,36.54,138.0,434.0,31.0,69.16,16.83,8.81,1.46,Sweater,99.94,38.32,32.26,8.82,7.98,1.33,1.0
+4,"Lapsing online shoppers, tops only",3156,13.58,0.25,2.0,0.95,92.79,9.2,125.0,344.0,34.0,59.27,27.41,7.86,1.61,Sweater,90.43,30.96,22.02,6.24,5.58,1.11,0.98
+-1,All customers in scope,23236,100.0,0.29,2.25,0.82,66.46,43.07,67.0,362.0,28.0,70.06,18.69,6.81,1.36,Sweater,94.45,35.0,33.3,8.96,8.05,1.32,

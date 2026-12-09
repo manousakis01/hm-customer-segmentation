@@ -1,0 +1,18 @@
+column,role,reason
+trips_per_month,Form groups,How often they come back: each visit is a chance to sell trousers or shoes
+items_per_trip,Form groups,Basket size: a big basket has room for one more item
+price_index,Form groups,"Price level, so the offer shows trousers and shoes they can afford"
+online_share,Form groups,Online or in store: decides the channel (app recommendation or in-store display)
+other_share,Form groups,"Share of non-top items (bags, socks, underwear): do they already shop beyond tops?"
+recency_days,Form groups,Days since the last visit: a recent customer is more likely to react
+trips,Describe,"Same behaviour as trips per month, but grows with tenure (rule 3)"
+"items, tops",Describe,Totals that follow trips and basket size (rule 3)
+spend_index,Describe,Total spend = items x price (rule 3)
+tenure_days,Describe,How long they have been a customer; already inside trips per month
+share_ladieswear / divided / menswear / sport / kids,Describe,"Who they shop for: decides which trousers and shoes to show, not whether to target"
+"top_types, main_top_type",Describe,Which tops they buy
+age,Describe,"A customer fact, not a behaviour (rule 2)"
+club_member_status,Filter,Only active club members can be contacted with a personal offer
+"fashion_news, news_frequency",Describe,Whether they read H&M news: a second contact channel
+bought_target_after,Describe,"Bought trousers or shoes in the 12 weeks after the cutoff. Checks the groups, never forms them"
+"customer_id, postal_code",Leave out,Just labels

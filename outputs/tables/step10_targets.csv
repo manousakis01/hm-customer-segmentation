@@ -1,0 +1,5 @@
+segment,in_group,club_member,bought_last_90_days,median_price_index,baseline_pct,contact,control,detectable_lift_pp
+"Recent online shoppers, tops + extras",4778,4473,4473,0.85,9.2,3792,681,3.4
+Recent store shoppers,4077,4074,4068,0.73,12.7,3478,590,4.2
+"Recent online shoppers, tops only",3709,3386,3360,0.78,9.9,2847,513,4.0
+Campaign target,12564,11933,11901,,10.6,10117,1784,2.2

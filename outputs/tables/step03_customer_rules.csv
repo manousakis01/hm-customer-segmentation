@@ -1,0 +1,4 @@
+rule,action,customers
+Age empty or outside 16-99,Kept; age set to empty. Age only describes groups,15861
+FN / Active empty,"Empty means 'no' in this file, so recoded to 0",
+"fashion_news_frequency 'NONE', 'None' or empty",Merged into one level 'None',

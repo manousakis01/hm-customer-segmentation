@@ -1,0 +1,17 @@
+[project]
+name = "hm-customer-segmentation"
+version = "0.1.0"
+description = "Customer segmentation on the H&M dataset: getting tops-only customers to also buy trousers or shoes"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "duckdb>=1.1",
+    "pandas>=2.2",
+    "pyarrow>=15",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.8",
+]
+
+[tool.uv]
+package = false

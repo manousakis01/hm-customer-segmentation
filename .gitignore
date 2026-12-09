@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets
+.env
+kaggle.json
+
+# Data: the H&M files are under Kaggle's competition rules and must not be redistributed.
+# Downloaded files go in data/raw/, intermediate files in data/processed/.
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+uv.lock

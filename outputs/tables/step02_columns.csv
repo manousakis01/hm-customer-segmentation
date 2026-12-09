@@ -1,0 +1,16 @@
+table,column,meaning,kind
+transactions,t_dat,Day of the purchase,Date
+transactions,customer_id,Who bought (hashed),Label
+transactions,article_id,What was bought: one colour variant of a product,Label
+transactions,price,"Price paid, rescaled by H&M (units not given)",Behaviour (money)
+transactions,sales_channel_id,"1 = store, 2 = online",Behaviour (label)
+articles,product_type_name,"Type of product: T-shirt, Trousers, Sneakers, ... (131 values)",Label
+articles,product_group_name,"Coarser group: Garment Upper body, Shoes, ... (19 values)",Label
+articles,index_group_name,"Department: Ladieswear, Menswear, Divided, Sport, Baby/Children",Label
+articles,garment_group_name,"Garment family: Jersey Basic, Knitwear, ...",Label
+articles,"colour, appearance, name, description",What the article looks like,Label / text
+customers,age,Age in years,Customer fact
+customers,club_member_status,"ACTIVE, PRE-CREATE or LEFT CLUB",Account setting
+customers,fashion_news_frequency,"Newsletter: Regularly, Monthly or None",Account setting
+customers,"FN, Active","1 if subscribed to fashion news / active, empty otherwise",Account setting
+customers,postal_code,Postal code (hashed),Label

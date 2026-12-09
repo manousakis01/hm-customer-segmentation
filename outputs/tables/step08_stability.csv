@@ -1,0 +1,10 @@
+k,weakest_group_jaccard,average_jaccard,stable
+2,0.998,0.998,True
+3,0.99,0.992,True
+4,0.99,0.993,True
+5,0.842,0.924,True
+6,0.976,0.984,True
+7,0.829,0.92,True
+8,0.92,0.933,True
+9,0.895,0.954,True
+10,0.852,0.933,True

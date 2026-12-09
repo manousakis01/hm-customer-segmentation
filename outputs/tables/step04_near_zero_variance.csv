@@ -1,0 +1,7 @@
+column,most_common_value,share_most_common,ratio_to_second,distinct_values,fails_rule_4
+trips_per_month,2.029,1.8,3.1,2472,False
+items_per_trip,2.0,13.3,1.3,341,False
+price_index,1.0,1.8,1.3,7182,False
+online_share,1.0,49.7,2.6,334,False
+other_share,0.0,22.1,2.4,397,False
+recency_days,6.0,1.5,1.0,180,False

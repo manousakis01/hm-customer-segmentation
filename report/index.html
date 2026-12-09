@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H&amp;M: from tops-only to trousers and shoes. A 10-step customer segmentation</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #52606d; --line: #d9e2ec; --bg: #ffffff; --soft: #f5f7fa;
+    --a: #1d4ed8; --a-bg: #eff4ff; --b: #047857; --b-bg: #ecfdf5; --warn: #b45309; --warn-bg: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  .page { display: grid; grid-template-columns: 250px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+  nav { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 28px 18px; border-right: 1px solid var(--line); font-size: 14px; }
+  nav a { display: block; color: var(--muted); text-decoration: none; padding: 3px 0; }
+  nav a:hover { color: var(--a); }
+  nav .group { margin-top: 14px; font-weight: 600; color: var(--ink); }
+  main { padding: 32px 44px 80px; max-width: 900px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 26px; margin: 56px 0 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  h3 { font-size: 19px; margin: 28px 0 8px; }
+  .subtitle { color: var(--muted); font-size: 19px; margin: 0 0 24px; }
+  .step-num { display: inline-block; min-width: 34px; height: 34px; line-height: 34px; text-align: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: 16px; margin-right: 10px; vertical-align: 3px; }
+  .box { border-radius: 8px; padding: 14px 18px; margin: 18px 0; }
+  .box > :first-child { margin-top: 0; }
+  .box > :last-child { margin-bottom: 0; }
+  .box .label { font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+  .ex-a { background: var(--a-bg); border-left: 5px solid var(--a); }
+  .ex-a .label { color: var(--a); }
+  .ex-b { background: var(--b-bg); border-left: 5px solid var(--b); }
+  .ex-b .label { color: var(--b); }
+  .warn { background: var(--warn-bg); border-left: 5px solid var(--warn); }
+  .warn .label { color: var(--warn); }
+  .note { background: var(--soft); border-left: 5px solid var(--muted); }
+  .note .label { color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 15px; background: #fff; }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  tr.pick td { background: #fef9c3; font-weight: 600; }
+  tr.target td { background: #dcfce7; }
+  code { font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  .role { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .r-form { background: #1f2933; color: #fff; }
+  .r-desc { background: #e4e7eb; color: #323f4b; }
+  .r-filter { background: #fde68a; color: #78350f; }
+  .r-out { background: #fee2e2; color: #991b1b; }
+  .overview { counter-reset: s; list-style: none; padding: 0; }
+  .overview li { counter-increment: s; padding: 8px 0 8px 48px; position: relative; border-bottom: 1px solid var(--line); }
+  .overview li::before { content: counter(s); position: absolute; left: 0; top: 8px; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: 15px; }
+  .muted { color: var(--muted); }
+  td code { overflow-wrap: anywhere; }
+  figure { margin: 18px 0; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .code { font-size: 14px; color: var(--muted); }
+  .code code { font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+  .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .kpi b { display: block; font-size: 24px; }
+  .kpi span { color: var(--muted); font-size: 14px; }
+  @media (max-width: 860px) {
+    .page { grid-template-columns: 1fr; } nav { display: none; } main { padding: 18px; }
+    h1 { font-size: 26px; } h2 { font-size: 22px; }
+    table { display: block; overflow-x: auto; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav>
+  <a href="#top"><strong>Contents</strong></a>
+  <div class="group">Start here</div>
+  <a href="#summary">Summary</a>
+  <a href="#overview">The ten steps at a glance</a>
+  <a href="#run">How to reproduce</a>
+  <div class="group">The steps</div>
+  <a href="#s1">1. Decide what you want</a>
+  <a href="#s2">2. Understand the data</a>
+  <a href="#s3">3. Clean the data</a>
+  <a href="#s4">4. Choose the columns</a>
+  <a href="#s5">5. Prepare the columns</a>
+  <a href="#s6">6. Find the groups</a>
+  <a href="#s7">7. List the options</a>
+  <a href="#s8">8. Check and choose</a>
+  <a href="#s9">9. Describe the groups</a>
+  <a href="#s10">10. Choose targets and test</a>
+  <div class="group">End</div>
+  <a href="#limits">Limitations</a>
+  <a href="#refs">References</a>
+</nav>
+
+<main id="top">
+
+<h1>From tops-only to trousers and shoes</h1>
+<p class="subtitle">A 10-step customer segmentation of the H&amp;M Personalized Fashion Recommendations data. Customer Analytics, homework 1. Emmanouil Manousakis.</p>
+
+<!-- ============================================================ -->
+<h2 id="summary">Summary</h2>
+
+<p><strong>Objective:</strong> I want customers who only buy tops to also buy trousers or shoes.</p>
+
+<p>Of 1.3 million H&amp;M customers, <strong>23,236</strong> bought tops on at least two different days, never bought trousers, skirts, shorts, dresses, outerwear or shoes, and were still shopping in the six months before the end of June 2020. Without any campaign, only <strong>9.0%</strong> of them bought trousers or shoes in the next 12 weeks, against <strong>27.4%</strong> of all repeat customers. That gap is the size of the opportunity.</p>
+
+<p>Clustering these customers on six behaviours gives <strong>six stable groups</strong> along three lines: <em>online or in store</em>, <em>recent or lapsing</em>, and <em>tops only or tops plus small extras</em>. The three recent groups are the targets, each with its own offer. The three lapsing groups are knocked out, because they first need to come back at all. After filters, the campaign targets <strong>11,901 customers</strong>: 10,117 are contacted and 1,784 are held back as a control group to measure the effect.</p>
+
+<div class="kpis">
+  <div class="kpi"><b>23,236</b><span>tops-only customers in scope</span></div>
+  <div class="kpi"><b>6</b><span>groups, all with overlap ≥ 0.97</span></div>
+  <div class="kpi"><b>11,901</b><span>campaign target (3 groups)</span></div>
+  <div class="kpi"><b>2.2 pp</b><span>smallest lift the test can detect</span></div>
+</div>
+
+<div class="box note">
+  <div class="label">How to read this report</div>
+  <p>The structure follows the class guide <em>Customer segmentation: a step-by-step guide</em>. Each step starts with a short note on what the step does. The <strong>blue boxes</strong> show how it was applied to the H&amp;M data and this objective. Under each step, a grey line names the Python file that does the work. Every number in this report comes from those files: the tables are in <code>outputs/tables/</code> and the figures in <code>report/figures/</code>.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="overview">The ten steps at a glance</h2>
+
+<ol class="overview">
+  <li><strong>Decide what you want.</strong> The goal, who is in scope, and what a good target group looks like.</li>
+  <li><strong>Understand the data.</strong> Three tables: 31.8 million purchases, 105,542 articles, 1.37 million customers.</li>
+  <li><strong>Clean the data.</strong> Remove impossible rows and accounts that do not look like one household.</li>
+  <li><strong>Choose the columns.</strong> Six behaviours form the groups; the rest describe or filter.</li>
+  <li><strong>Prepare the columns.</strong> Per month, log of skewed amounts, 0-to-1 scale.</li>
+  <li><strong>Find the groups.</strong> k-means for 2 to 10 groups, 50 random starts each.</li>
+  <li><strong>List the options.</strong> Silhouette and smallest group for each option.</li>
+  <li><strong>Check the groups are real, and choose.</strong> Bootstrap stability, then the fewest groups that isolate the target.</li>
+  <li><strong>Describe the groups.</strong> Six named groups, with what they did in the following 12 weeks.</li>
+  <li><strong>Choose targets and test.</strong> Three targeted groups, filters, a control group, and a comparison with plain rules.</li>
+</ol>
+
+<h3 id="run">How to reproduce</h3>
+<p>Download <code>articles.csv</code>, <code>customers.csv</code> and <code>transactions_train.csv</code> from the <a href="https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data">Kaggle competition</a> into <code>data/raw/</code>, then run <code>uv sync</code> and <code>uv run python run_all.py</code>. It takes about three minutes on a laptop. The README has the details, including a plain <code>pip</code> route.</p>
+
+<!-- ============================================================ -->
+<h2 id="s1"><span class="step-num">1</span>Decide what you want</h2>
+
+<p>Before touching the data, write down the goal, define the customers it is about, and list the conditions a group must meet before we act on it (the <strong>knock-out criteria</strong>).</p>
+
+<div class="box ex-a">
+  <div class="label">Applied to H&amp;M: the goal</div>
+  <p><strong>Goal:</strong> get customers who only buy tops to also buy trousers or shoes, through a personal offer (app, web, email or a club coupon).</p>
+  <p><strong>Success:</strong> a customer's first purchase of trousers (trousers, leggings, outdoor trousers) or shoes within 8 weeks of the offer.</p>
+  <p><strong>Who "customers who only buy tops" are.</strong> The words need a definition the data can check:</p>
+  <ul>
+    <li><strong>A top</strong> is an upper-body garment in H&amp;M's catalogue: T-shirts, sweaters, blouses, shirts, vest tops, hoodies, cardigans, bodysuits, polo shirts. Jackets, coats and blazers are outerwear, not tops.</li>
+    <li><strong>Only tops</strong> means at least one top and nothing from the rest of the wardrobe: no trousers, skirts, shorts, dresses, jumpsuits, outerwear or shoes. Small extras (underwear, socks, bags, jewellery) are allowed: they are not an outfit choice, and excluding them would remove people for buying a pair of socks.</li>
+    <li><strong>A habit, not an accident.</strong> One basket of tops says little, so customers need purchases on at least two different days.</li>
+    <li><strong>Still a customer.</strong> At least one purchase in the 180 days before the cutoff.</li>
+  </ul>
+  <p><strong>History and outcome.</strong> Behaviour is measured up to <strong>30 June 2020</strong>. The last 12 weeks of the data (1 July to 22 September 2020) are kept aside to see who bought trousers or shoes <em>without</em> a campaign. That outcome only describes the groups in step 9. It never forms them.</p>
+</div>
+
+<div class="box ex-a">
+  <div class="label">Applied to H&amp;M: what a good target group looks like</div>
+  <table>
+    <tr><th>Condition</th><th>For this goal</th></tr>
+    <tr><td>Large enough</td><td>At least 5% of customers in scope (about 1,150), so a test can measure an effect.</td></tr>
+    <tr><td>Identifiable</td><td>Built only from purchase records H&amp;M holds.</td></tr>
+    <tr><td>Reachable</td><td>An active club member, so a personal offer can be sent.</td></tr>
+    <tr><td>Different</td><td>Needs a different offer or channel from the other groups (online recommendation vs. in-store coupon).</td></tr>
+    <tr><td>Responsive</td><td>Still visits: a cross-sell needs a next visit. Customers who stopped coming need a win-back campaign first, which is a different objective.</td></tr>
+    <tr><td>Stable</td><td>Average bootstrap overlap of at least 0.75 (step 8).</td></tr>
+    <tr><td>Actionable</td><td>H&amp;M can show trousers and shoes at the right price level in the right channel.</td></tr>
+  </table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2"><span class="step-num">2</span>Understand the data</h2>
+
+<p>Learn what each table and column means, what values it takes, and over what period.</p>
+
+<div class="box ex-a">
+  <div class="label">Applied to H&amp;M: three tables</div>
+  <table>
+    <tr><th>Table</th><th class="num">Rows</th><th>One row is</th></tr>
+    <tr><td><code>transactions_train.csv</code></td><td class="num">31,788,324</td><td>One item bought, 20 Sep 2018 to 22 Sep 2020</td></tr>
+    <tr><td><code>articles.csv</code></td><td class="num">105,542</td><td>One article (a colour variant of a product), with catalogue labels</td></tr>
+    <tr><td><code>customers.csv</code></td><td class="num">1,371,980</td><td>One customer: age, club status, newsletter</td></tr>
+  </table>
+  <table>
+    <tr><th>Column</th><th>What it means</th><th>Kind</th></tr>
+    <tr><td><code>t_dat</code></td><td>Day of the purchase. There is no time of day and no receipt number, so a "trip" is one customer on one day</td><td>Date</td></tr>
+    <tr><td><code>customer_id</code>, <code>article_id</code></td><td>Who bought what</td><td>Label</td></tr>
+    <tr><td><code>price</code></td><td>Price paid, rescaled by H&amp;M (the units are not given). This report uses a <strong>price index</strong>: 1 = the median item sold</td><td>Behaviour (money)</td></tr>
+    <tr><td><code>sales_channel_id</code></td><td>1 = store, 2 = online. 70.4% of items were bought online</td><td>Behaviour</td></tr>
+    <tr><td><code>product_type_name</code>, <code>product_group_name</code></td><td>What the article is: 131 types (T-shirt, Trousers, Sneakers) in 19 groups (Garment Upper body, Shoes)</td><td>Label</td></tr>
+    <tr><td><code>index_group_name</code></td><td>Department: Ladieswear, Divided (young fashion), Menswear, Sport, Baby/Children</td><td>Label</td></tr>
+    <tr><td><code>age</code></td><td>Age in years</td><td>Customer fact</td></tr>
+    <tr><td><code>club_member_status</code></td><td>ACTIVE, PRE-CREATE or LEFT CLUB</td><td>Account setting</td></tr>
+    <tr><td><code>FN</code>, <code>fashion_news_frequency</code></td><td>Subscribed to fashion news; how often</td><td>Account setting</td></tr>
+  </table>
+  <p>The transactions are behaviour; the customer table has no behaviour at all. So every grouping column has to be <strong>built from the transactions</strong>, one row per customer (step 4). First, the catalogue is mapped to the categories the objective talks about:</p>
+  <table>
+    <tr><th>Category</th><th>Product types</th><th class="num">Items sold</th><th class="num">Share</th></tr>
+    <tr><td><strong>Top</strong></td><td>T-shirt, Sweater, Top, Vest top, Blouse, Shirt, Hoodie, Cardigan, Bodysuit, Polo shirt</td><td class="num">11,367,844</td><td class="num">35.8%</td></tr>
+    <tr><td>Other (extras)</td><td>Underwear, socks, swimwear, nightwear, bags, jewellery, hats, …</td><td class="num">7,891,524</td><td class="num">24.8%</td></tr>
+    <tr><td><strong>Trousers</strong> (target)</td><td>Trousers, Leggings/Tights, Outdoor trousers</td><td class="num">4,959,203</td><td class="num">15.6%</td></tr>
+    <tr><td>Full body</td><td>Dress, Jumpsuit/Playsuit, Garment Set, Dungarees, …</td><td class="num">3,552,470</td><td class="num">11.2%</td></tr>
+    <tr><td>Other bottoms</td><td>Shorts, Skirt</td><td class="num">2,086,851</td><td class="num">6.6%</td></tr>
+    <tr><td>Outerwear</td><td>Jacket, Coat, Blazer, Waistcoats</td><td class="num">1,184,911</td><td class="num">3.7%</td></tr>
+    <tr><td><strong>Shoes</strong> (target)</td><td>Sneakers, Boots, Sandals, Ballerinas, Pumps, …</td><td class="num">745,521</td><td class="num">2.3%</td></tr>
+  </table>
+  <p>Two facts shape what follows. Tops are H&amp;M's biggest category, so many customers start with them. And shoes are only 2.3% of items: H&amp;M is a small shoe seller, so most of the cross-sell will realistically be trousers. A typical customer shops on 3 different days in two years (median), and at least a quarter shop only once.</p>
+</div>
+<p class="code">Code: <code>segmentation/step02_understand.py</code> → <code>outputs/tables/step02_*.csv</code></p>
+
+<!-- ============================================================ -->
+<h2 id="s3"><span class="step-num">3</span>Clean the data</h2>
+
+<p>Find rows that are incomplete or impossible, decide what to do with each, write the rule down and count what it removes.</p>
+
+<div class="box ex-a">
+  <div class="label">Applied to H&amp;M: cleaning rules</div>
+  <table>
+    <tr><th>Rule</th><th>Why</th><th class="num">Rows removed</th></tr>
+    <tr><td>Article not in the catalogue</td><td>Its category would be unknown</td><td class="num">0</td></tr>
+    <tr><td>Customer not in the customer table</td><td>Cannot be described or contacted</td><td class="num">0</td></tr>
+    <tr><td>Price zero, negative or empty</td><td>Not a real sale</td><td class="num">0</td></tr>
+    <tr><td>Customer bought more than 50 items on a single day (1,041 customers: all their rows)</td><td>Looks like a reseller or a shared account, not one household. Their "only tops" pattern would describe a business</td><td class="num">197,757</td></tr>
+    <tr><td>Identical rows (same day, customer, article, price, channel)</td><td><strong>Kept.</strong> The file has no quantity column, so two units bought together appear as two rows</td><td class="num">0 (2,910,882 kept)</td></tr>
+    <tr><th>Transactions left</th><th></th><th class="num">31,590,567</th></tr>
+  </table>
+  <p>Removing 0.6% of rows does not change the picture. In the customer table, nothing is removed: 15,861 customers with an empty or impossible age keep their row with an empty age, since age only describes groups. Empty <code>FN</code>/<code>Active</code> cells mean "no" in this file and are recoded to 0, and the three spellings of "no newsletter" (<code>NONE</code>, <code>None</code>, empty) are merged.</p>
+</div>
+<p class="code">Code: <code>segmentation/step03_clean.py</code> → <code>outputs/tables/step03_cleaning_log.csv</code></p>
+
+<!-- ============================================================ -->
+<h2 id="s4"><span class="step-num">4</span>Choose the columns</h2>
+
+<p>Every column gets one of four roles: <span class="role r-form">Form groups</span> <span class="role r-desc">Describe</span> <span class="role r-filter">Filter</span> <span class="role r-out">Leave out</span>. The guide's five rules decide: does it measure the behaviour the goal is about (1); is it an account setting (2); keep one measure per behaviour (3); does it barely vary (4); are there at least 100 customers per forming column (5).</p>
+
+<div class="box ex-a">
+  <div class="label">Applied to H&amp;M: who is in scope</div>
+  <p>First the definition from step 1 is applied, one condition at a time. The last column is the share who bought trousers or shoes in the 12 weeks after the cutoff, with no campaign:</p>
+  <table>
+    <tr><th>Customers who…</th><th class="num">Customers</th><th class="num">Bought trousers or shoes next</th></tr>
+    <tr><td>bought anything before 30 June 2020</td><td class="num">1,297,177</td><td class="num">15.3%</td></tr>
+    <tr><td>… and at least one top</td><td class="num">994,271</td><td class="num">18.6%</td></tr>
+    <tr><td>… and never trousers, other bottoms, dresses, outerwear or shoes</td><td class="num">151,305</td><td class="num">3.8%</td></tr>
+    <tr><td>… on at least 2 different days</td><td class="num">49,428</td><td class="num">6.6%</td></tr>
+    <tr class="pick"><td>… and bought in the last 180 days: <strong>in scope</strong></td><td class="num">23,236</td><td class="num">9.0%</td></tr>
+    <tr><td class="muted">For comparison: every repeat customer active in the last 180 days</td><td class="num muted">602,611</td><td class="num muted">27.4%</td></tr>
+  </table>
+  <p>Two thirds of the 151,305 "tops-only" customers had <strong>a single shopping day</strong>. For them, "only tops" is not a habit: they simply bought once. The two-trip condition removes them, and it matters: only 7.8% of them bought anything at all in the next 12 weeks, against 23.6% of the tops-only customers with two or more shopping days.</p>
+</div>
+
+<div class="box ex-a">
+  <div class="label">Applied to H&amp;M: candidate columns and roles</div>
+  <p>One row per customer is built from their purchases up to the cutoff. The question for each column is rule 1: <em>does it describe behaviour that tells us how to sell trousers or shoes to this person?</em></p>
+  <table>
+    <tr><th>Column</th><th>Role</th><th>Reason</th></tr>
+    <tr><td>Trips per month (shopping days ÷ months since first purchase)</td><td><span class="role r-form">Form</span></td><td>How often they come back: every visit is a chance to sell</td></tr>
+    <tr><td>Items per trip</td><td><span class="role r-form">Form</span></td><td>Basket size: a big basket has room for one more item</td></tr>
+    <tr><td>Price index (average price paid ÷ median item)</td><td><span class="role r-form">Form</span></td><td>Which price level of trousers and shoes to show</td></tr>
+    <tr><td>Share bought online</td><td><span class="role r-form">Form</span></td><td>Decides the channel: app recommendation or in-store offer</td></tr>
+    <tr><td>Share of non-top items (extras)</td><td><span class="role r-form">Form</span></td><td>Do they already shop beyond tops? The core of the goal</td></tr>
+    <tr><td>Days since last trip</td><td><span class="role r-form">Form</span></td><td>A recent customer is more likely to visit again and react</td></tr>
+    <tr><td>Club member status</td><td><span class="role r-filter">Filter</span></td><td>Only active members can get a personal offer (step 10)</td></tr>
+    <tr><td>Trips, items, tops (totals)</td><td><span class="role r-desc">Describe</span></td><td>Same behaviours as trips per month and basket size (rule 3). Items and items per trip: correlation 0.73</td></tr>
+    <tr><td>Total spend</td><td><span class="role r-desc">Describe</span></td><td>Items × price: a copy of two other columns (rule 3); correlation with items 0.88</td></tr>
+    <tr><td>Tenure (days since first purchase)</td><td><span class="role r-desc">Describe</span></td><td>Already inside trips per month</td></tr>
+    <tr><td>Department mix (Ladieswear, Divided, Menswear, Sport, Kids)</td><td><span class="role r-desc">Describe</span></td><td>Says <em>which</em> trousers to show, not <em>whether</em> to target</td></tr>
+    <tr><td>Main type of top bought</td><td><span class="role r-desc">Describe</span></td><td>Useful for the creative ("trousers that go with your sweater")</td></tr>
+    <tr><td>Age, newsletter</td><td><span class="role r-desc">Describe</span></td><td>Customer facts and account settings, not behaviour (rule 2)</td></tr>
+    <tr><td>Bought trousers / shoes in the next 12 weeks</td><td><span class="role r-desc">Describe</span></td><td>The outcome. Using it to form groups would be cheating</td></tr>
+    <tr><td><code>customer_id</code>, <code>postal_code</code></td><td><span class="role r-out">Leave out</span></td><td>Labels</td></tr>
+  </table>
+  <p><strong>Rule 3, copies:</strong> among the six forming columns the strongest correlation (Spearman) is −0.28, between trips per month and days since last trip. None is a copy of another.<br>
+  <strong>Rule 4, barely varies:</strong> the most lopsided is share bought online, where 49.7% of customers have exactly 1 (online only). That is 2.6 times as common as the next value, far below the 19 times limit. All six pass.<br>
+  <strong>Rule 5:</strong> 23,236 customers ÷ 6 columns = <strong>3,873 per column</strong>. Well above 100.</p>
+</div>
+<p class="code">Code: <code>segmentation/step04_columns.py</code> → <code>outputs/tables/step04_*.csv</code></p>
+
+<!-- ============================================================ -->
+<h2 id="s5"><span class="step-num">5</span>Prepare the columns</h2>
+
+<p>Put the columns on a fair footing: make amounts comparable across customers (per month), shrink very large numbers with <code>log(1 + x)</code>, then put every column on a 0-to-1 scale (Milligan and Cooper 1988).</p>
+
+<div class="box ex-a">
+  <div class="label">Applied to H&amp;M: preparation</div>
+  <ul>
+    <li><strong>Per month.</strong> Customers have been shopping for between 1 and 649 days, so the number of trips is divided by the months since the first purchase. The divisor is at least one month, so that someone who came twice last week does not look like a nine-visits-a-month regular.</li>
+    <li><strong>Logarithm</strong> on the three skewed columns: trips per month (median 0.29, maximum 4.8), items per trip (median 2.3, maximum 27) and price index (median 0.82, maximum 6.6).</li>
+    <li><strong>Cap, then 0-to-1.</strong> Each column is capped at its 0.5th and 99.5th percentiles, then rescaled from 0 to 1. Without the cap, one customer with 27 items per trip would squeeze everyone else into the bottom of the scale. The cap changes 227, 117 and 234 values in the three logged columns (about 1%). The two shares keep their natural ends, 0 and 1, and days since last trip (0 to 179) needs no cap.</li>
+    <li><strong>Many zeros and ones are fine:</strong> 19% of customers never bought online and 50% only online; 22% bought tops and nothing else. They sit at the ends of their scales.</li>
+  </ul>
+  <figure>
+    <img src="figures/step05_prepare.png" alt="Histograms of the six columns before and after preparation">
+    <figcaption>Top row: the six columns as measured. Bottom row: after the log, the cap and the 0-to-1 scale.</figcaption>
+  </figure>
+</div>
+<p class="code">Code: <code>segmentation/step05_prepare.py</code> → <code>outputs/tables/step05_preparation.csv</code></p>
+
+<!-- ============================================================ -->
+<h2 id="s6"><span class="step-num">6</span>Find the groups</h2>
+
+<p>k-means (MacQueen 1967): drop k centres among the customers, give each customer to the nearest centre, move each centre to the middle of its customers, and repeat until nothing changes. Two safeguards: many random starts (keep the best), and every number of groups in a sensible range.</p>
+
+<div class="box ex-a">
+  <div class="label">Applied to H&amp;M</div>
+  <p>k-means was run on the six prepared columns for <strong>K = 2 to 10</strong>, with <strong>50 random starts</strong> each (fixed seed 42, so every run gives the same groups), on all 23,236 customers. Distance is Euclidean on the 0-to-1 scale, so the six columns count equally.</p>
+</div>
+<p class="code">Code: <code>segmentation/step06_kmeans.py</code> → <code>outputs/tables/step06_kmeans.csv</code></p>
+
+<!-- ============================================================ -->
+<h2 id="s7"><span class="step-num">7</span>List the options</h2>
+
+<p>Score each option, cross off any you cannot use, and do not choose yet. <strong>Silhouette</strong> (Rousseeuw 1987) asks whether each customer is much closer to its own group than to the next one: above 0.5 is reasonable structure, 0.25 to 0.5 weak, below 0.25 no clear gaps. Options whose smallest group has fewer than 5% of customers are crossed off.</p>
+
+<div class="box ex-a">
+  <div class="label">Applied to H&amp;M</div>
+  <table>
+    <tr><th class="num">Groups</th><th class="num">Silhouette</th><th class="num">Smallest group</th><th>Kept?</th></tr>
+    <tr><td class="num">2</td><td class="num">0.31</td><td class="num">35.0%</td><td>Yes</td></tr>
+    <tr><td class="num">3</td><td class="num">0.25</td><td class="num">30.0%</td><td>Yes</td></tr>
+    <tr><td class="num">4</td><td class="num">0.26</td><td class="num">16.9%</td><td>Yes</td></tr>
+    <tr><td class="num">5</td><td class="num">0.23</td><td class="num">15.9%</td><td>Yes</td></tr>
+    <tr><td class="num">6</td><td class="num">0.22</td><td class="num">13.6%</td><td>Yes</td></tr>
+    <tr><td class="num">7</td><td class="num">0.21</td><td class="num">7.6%</td><td>Yes</td></tr>
+    <tr><td class="num">8</td><td class="num">0.21</td><td class="num">7.4%</td><td>Yes</td></tr>
+    <tr><td class="num">9</td><td class="num">0.21</td><td class="num">5.7%</td><td>Yes</td></tr>
+    <tr><td class="num">10</td><td class="num">0.20</td><td class="num">5.2%</td><td>Yes</td></tr>
+  </table>
+  <figure>
+    <img src="figures/step07_options.png" alt="Silhouette and elbow plot for K = 2 to 10">
+    <figcaption>Left: silhouette by number of groups. Right: within-group distance (no clear elbow).</figcaption>
+  </figure>
+  <p>All options pass the size check. Silhouettes are between 0.20 and 0.31 and the elbow plot has no clear bend: these customers form a <strong>smooth spread with no clean gaps</strong>, just as the guide warns is normal for behaviour. The groups will be sensible <em>divisions</em> of that spread (a "constructive" segmentation, Dolnicar and colleagues 2018), not separate types of people. Neither score can pick K here. That makes step 8 decisive.</p>
+</div>
+<p class="code">Code: <code>segmentation/step07_options.py</code> → <code>outputs/tables/step07_options.csv</code></p>
+
+<!-- ============================================================ -->
+<h2 id="s8"><span class="step-num">8</span>Check the groups are real, and choose</h2>
+
+<p>A group is worth acting on only if it comes back when the data changes a little. For each option: draw a bootstrap sample (customers drawn at random with replacement), run k-means on it, find each original group's best match and measure the overlap (Jaccard: customers in both ÷ customers in either). Repeat 100 times and average, group by group (Hennig 2007). Then choose <strong>the fewest groups in which the customers the goal is about have a group of their own</strong>.</p>
+
+<div class="box ex-a">
+  <div class="label">Applied to H&amp;M: stability</div>
+  <table>
+    <tr><th class="num">Groups</th><th class="num">Weakest group's overlap</th><th class="num">Average overlap</th><th>Stable?</th></tr>
+    <tr><td class="num">2</td><td class="num">0.998</td><td class="num">0.998</td><td>Yes</td></tr>
+    <tr><td class="num">3</td><td class="num">0.990</td><td class="num">0.992</td><td>Yes</td></tr>
+    <tr><td class="num">4</td><td class="num">0.990</td><td class="num">0.993</td><td>Yes</td></tr>
+    <tr><td class="num">5</td><td class="num">0.842</td><td class="num">0.924</td><td>Yes</td></tr>
+    <tr class="pick"><td class="num">6</td><td class="num">0.976</td><td class="num">0.984</td><td>Yes, chosen</td></tr>
+    <tr><td class="num">7</td><td class="num">0.829</td><td class="num">0.920</td><td>Yes</td></tr>
+    <tr><td class="num">8</td><td class="num">0.920</td><td class="num">0.933</td><td>Yes</td></tr>
+    <tr><td class="num">9</td><td class="num">0.895</td><td class="num">0.954</td><td>Yes</td></tr>
+    <tr><td class="num">10</td><td class="num">0.852</td><td class="num">0.933</td><td>Yes</td></tr>
+  </table>
+  <p>Every option is stable (each bootstrap run uses 10 random starts instead of 50 to keep the 900 runs fast). So the choice comes from the goal.</p>
+</div>
+
+<div class="box ex-a">
+  <div class="label">Applied to H&amp;M: choice</div>
+  <p>The goal (step 1) is a cross-sell, and a cross-sell needs a next visit. So the target is <strong>tops-only customers who are still visiting</strong>, and they have to be split by <strong>channel</strong>, because an app recommendation and an in-store coupon are different campaigns. Recent and lapsing customers must not share a group. Every group in each option, read from its centre (days since last trip; share bought online; customers in brackets):</p>
+  <table>
+    <tr><th class="num">K</th><th>The groups</th><th>Recent customers in groups of their own, per channel?</th></tr>
+    <tr><td class="num">2</td><td>• Online (15,102) • Store (8,134)</td><td>No. Recent and lapsing are mixed in both.</td></tr>
+    <tr><td class="num">3</td><td>• Store (7,506) • Online, tops only, 86 days (6,971) • Online, tops + extras, 59 days (8,759)</td><td>No. Split by basket, not by recency.</td></tr>
+    <tr><td class="num">4</td><td>• Store, 24 days (4,367) • Store, 139 days (3,917) • Online, tops + extras, 61 days (8,254) • Online, tops only, 84 days (6,698)</td><td>Partly. Store customers are split by recency, online customers are not.</td></tr>
+    <tr><td class="num">5</td><td>• Store, 25 days (4,206) • Store, 139 days (3,695) • Online, tops + extras, 29 days (5,567) • Online, tops + extras, 119 days (4,088) • Online, tops only, 80 days (5,680)</td><td>Partly. Recent and lapsing online tops-only customers still share a group.</td></tr>
+    <tr class="pick"><td class="num">6</td><td>• Store, 25 days (4,077) • Store, 139 days (3,596) • Online, tops + extras, 29 days (4,778) • Online, tops + extras, 113 days (3,920) • Online, tops only, 38 days (3,709) • Online, tops only, 125 days (3,156)</td><td><strong>Yes.</strong> Every channel has its recent customers in groups of their own.</td></tr>
+    <tr><td class="num">7</td><td>• As 6, except recent store customers are redrawn into tops + extras (2,788) and tops only (1,761).</td><td>Yes, but the only change is basket breadth among store customers. Their natural rates of buying trousers or shoes are 12.3% and 13.2%: the in-store offer would treat them the same.</td></tr>
+    <tr><td class="num">8</td><td>• As 7, plus lapsing store customers split by basket.</td><td>Yes, but the change is among lapsing customers, who are knocked out anyway.</td></tr>
+  </table>
+  <p><strong>6 is the fewest groups where the answer is yes</strong>, and 7 and 8 change nothing the campaign cares about. So <strong>6 groups</strong>. The six are exactly the combinations of channel and recency, with online customers also split by basket breadth.</p>
+</div>
+<p class="code">Code: <code>segmentation/step08_stability.py</code> → <code>outputs/tables/step08_stability.csv</code>, <code>step08_centres.csv</code> (every group of every K in original units). The choice is set in <code>config.py</code> as <code>CHOSEN_K = 6</code>.</p>
+
+<!-- ============================================================ -->
+<h2 id="s9"><span class="step-num">9</span>Describe the groups</h2>
+
+<p>Profile each group with its size, medians of the forming columns and the describe columns, compared with all customers, and give it a plain name that says what its members do.</p>
+
+<div class="box ex-a">
+  <div class="label">Applied to H&amp;M: the 6 groups</div>
+  <p>Medians per customer for trips, items, price and days; means for the shares. "Extras" are non-top items such as underwear, socks and bags. The last columns are what happened in the 12 weeks after the cutoff, <strong>with no campaign</strong>. They were never used to form the groups, so they are an independent check.</p>
+  <table>
+    <tr><th>Group</th><th class="num">Customers</th><th class="num">Days since last</th><th class="num">Online</th><th class="num">Extras</th><th class="num">Trips / month</th><th class="num">Price index</th><th class="num">Came back</th><th class="num">Bought trousers / shoes</th><th class="num">Overlap</th></tr>
+    <tr class="target"><td>Recent online shoppers, tops + extras</td><td class="num">4,778 (21%)</td><td class="num">26</td><td class="num">92%</td><td class="num">71%</td><td class="num">0.36</td><td class="num">0.85</td><td class="num">35.7%</td><td class="num">9.0%</td><td class="num">0.98</td></tr>
+    <tr class="target"><td>Recent store shoppers</td><td class="num">4,077 (18%)</td><td class="num">21</td><td class="num">16%</td><td class="num">47%</td><td class="num">0.34</td><td class="num">0.73</td><td class="num">48.2%</td><td class="num">12.7%</td><td class="num">0.99</td></tr>
+    <tr class="target"><td>Recent online shoppers, tops only</td><td class="num">3,709 (16%)</td><td class="num">36</td><td class="num">94%</td><td class="num">14%</td><td class="num">0.42</td><td class="num">0.78</td><td class="num">31.9%</td><td class="num">9.3%</td><td class="num">0.98</td></tr>
+    <tr><td>Lapsing online shoppers, tops + extras</td><td class="num">3,920 (17%)</td><td class="num">108</td><td class="num">92%</td><td class="num">66%</td><td class="num">0.24</td><td class="num">0.86</td><td class="num">26.2%</td><td class="num">7.0%</td><td class="num">0.98</td></tr>
+    <tr><td>Lapsing store shoppers</td><td class="num">3,596 (15%)</td><td class="num">138</td><td class="num">11%</td><td class="num">37%</td><td class="num">0.26</td><td class="num">0.79</td><td class="num">32.3%</td><td class="num">8.8%</td><td class="num">1.00</td></tr>
+    <tr><td>Lapsing online shoppers, tops only</td><td class="num">3,156 (14%)</td><td class="num">125</td><td class="num">93%</td><td class="num">9%</td><td class="num">0.25</td><td class="num">0.95</td><td class="num">22.0%</td><td class="num">6.2%</td><td class="num">0.98</td></tr>
+    <tr><th>All customers in scope</th><th class="num">23,236</th><th class="num">67</th><th class="num">66%</th><th class="num">43%</th><th class="num">0.29</th><th class="num">0.82</th><th class="num">33.3%</th><th class="num">9.0%</th><th></th></tr>
+  </table>
+  <p>Describe columns (department shares are of items bought; club = active club member):</p>
+  <table>
+    <tr><th>Group</th><th class="num">Age</th><th class="num">Ladieswear</th><th class="num">Divided</th><th class="num">Menswear</th><th>Most common tops</th><th class="num">Club</th><th class="num">Newsletter</th></tr>
+    <tr class="target"><td>Recent online, tops + extras</td><td class="num">24</td><td class="num">80%</td><td class="num">13%</td><td class="num">4%</td><td>Sweater, vest top, T-shirt</td><td class="num">94%</td><td class="num">34%</td></tr>
+    <tr class="target"><td>Recent store</td><td class="num">27</td><td class="num">72%</td><td class="num">16%</td><td class="num">8%</td><td>Sweater, T-shirt, top</td><td class="num">100%</td><td class="num">43%</td></tr>
+    <tr class="target"><td>Recent online, tops only</td><td class="num">28</td><td class="num">59%</td><td class="num">28%</td><td class="num">9%</td><td>T-shirt, vest top, sweater</td><td class="num">91%</td><td class="num">35%</td></tr>
+    <tr><td>Lapsing online, tops + extras</td><td class="num">27</td><td class="num">76%</td><td class="num">14%</td><td class="num">5%</td><td>Sweater, vest top, T-shirt</td><td class="num">91%</td><td class="num">29%</td></tr>
+    <tr><td>Lapsing store</td><td class="num">31</td><td class="num">69%</td><td class="num">17%</td><td class="num">9%</td><td>Sweater, T-shirt, top</td><td class="num">100%</td><td class="num">38%</td></tr>
+    <tr><td>Lapsing online, tops only</td><td class="num">34</td><td class="num">59%</td><td class="num">27%</td><td class="num">8%</td><td>Sweater, T-shirt, top</td><td class="num">90%</td><td class="num">31%</td></tr>
+  </table>
+  <figure>
+    <img src="figures/step09_profile_heatmap.png" alt="Heatmap of each group's difference from the average on the six columns">
+    <figcaption>Each group's average on the six forming columns, minus the average of all customers in scope (0-to-1 scale).</figcaption>
+  </figure>
+  <figure>
+    <img src="figures/step09_map.png" alt="Customers on the first two principal components, coloured by group">
+    <figcaption>The six columns flattened onto two principal components. Store shoppers sit on the left, online shoppers on the right; the groups touch, as expected from the weak silhouette.</figcaption>
+  </figure>
+  <figure>
+    <img src="figures/step09_outcome.png" alt="Share of each group that bought trousers or shoes in the next 12 weeks">
+    <figcaption>Share of each group that bought trousers or shoes between July and September 2020, with no campaign.</figcaption>
+  </figure>
+  <p><strong>What the groups say:</strong></p>
+  <ul>
+    <li>The six groups line up along <strong>channel</strong> and <strong>recency</strong>, with online customers also split by how much they buy besides tops. Trip frequency and price differ little between groups. Every group buys at slightly below the median H&amp;M price (index 0.73 to 0.95), so the offer should show <strong>everyday trousers, not premium ones</strong>.</li>
+    <li>The outcome confirms the groups mean something, even though it was never used to form them. Recent customers came back far more often (32% to 48%) than lapsing ones (22% to 32%). <strong>Recent store shoppers</strong> moved to trousers or shoes most often (12.7%), probably because in a store they walk past the trousers.</li>
+    <li>Almost all of the natural cross-sell is <strong>trousers</strong> (8.1% of all customers in scope) rather than shoes (1.3%), in every group.</li>
+    <li>"Recent online, tops only" is younger in what it buys (28% Divided) and its main top is the T-shirt. These are basic, everyday tops, which pair naturally with jeans and joggers.</li>
+    <li>Recent store and lapsing store customers differ mainly on one column (recency), so they could be one group split in two. They are kept apart on purpose: recency decides whether a cross-sell can work at all.</li>
+  </ul>
+</div>
+<p class="code">Code: <code>segmentation/step09_profiles.py</code> → <code>outputs/tables/step09_profiles.csv</code>, <code>step09_top_types.csv</code></p>
+
+<!-- ============================================================ -->
+<h2 id="s10"><span class="step-num">10</span>Choose targets and test</h2>
+
+<p>Check every group against the conditions from step 1 and knock out any that fails one. Filter the remaining customers one by one. Hold back a random control group, so the effect of the campaign can be measured. Then compare with a plain rule-based selection: if the rules do as well, use the rules.</p>
+
+<div class="box ex-a">
+  <div class="label">Applied to H&amp;M: targets</div>
+  <table>
+    <tr><th>Group</th><th>Decision</th><th>Reason / offer</th></tr>
+    <tr class="target"><td>Recent online shoppers, tops + extras</td><td>Keep</td><td>Already add extras to their basket. App and web: "complete the look" trousers shown next to the tops in the basket</td></tr>
+    <tr class="target"><td>Recent store shoppers</td><td>Keep</td><td>Visit stores, highest natural rate. A club-app coupon on trousers and shoes, redeemable in store</td></tr>
+    <tr class="target"><td>Recent online shoppers, tops only</td><td>Keep</td><td>Narrow baskets of basic tops. An email with outfits built around the tops they bought, and free delivery on a first pair of trousers or shoes</td></tr>
+    <tr><td>Lapsing online shoppers, tops + extras</td><td>Knock out</td><td>Not responsive: last visit 108 days ago (median), only 26% came back at all</td></tr>
+    <tr><td>Lapsing store shoppers</td><td>Knock out</td><td>Not responsive: last visit 138 days ago, only 32% came back</td></tr>
+    <tr><td>Lapsing online shoppers, tops only</td><td>Knock out</td><td>Not responsive: last visit 125 days ago, only 22% came back</td></tr>
+  </table>
+  <p>The lapsing groups are not abandoned: they belong to a <strong>win-back</strong> campaign, a different objective. Every group passes size (13.6% to 20.6%) and stability (0.98 to 1.00).</p>
+  <p><strong>Filters</strong> on the kept groups, customer by customer: an active club member (reachable), and a purchase in the last 90 days. Then <strong>15% are held back at random</strong> as a control group:</p>
+  <table>
+    <tr><th>Group</th><th class="num">In group</th><th class="num">Club member</th><th class="num">Last 90 days</th><th class="num">Contact</th><th class="num">Control</th><th class="num">Natural rate</th><th class="num">Detectable lift</th></tr>
+    <tr><td>Recent online, tops + extras</td><td class="num">4,778</td><td class="num">4,473</td><td class="num">4,473</td><td class="num">3,792</td><td class="num">681</td><td class="num">9.2%</td><td class="num">3.4 pp</td></tr>
+    <tr><td>Recent store</td><td class="num">4,077</td><td class="num">4,074</td><td class="num">4,068</td><td class="num">3,478</td><td class="num">590</td><td class="num">12.7%</td><td class="num">4.2 pp</td></tr>
+    <tr><td>Recent online, tops only</td><td class="num">3,709</td><td class="num">3,386</td><td class="num">3,360</td><td class="num">2,847</td><td class="num">513</td><td class="num">9.9%</td><td class="num">4.0 pp</td></tr>
+    <tr><th>Campaign target</th><th class="num">12,564</th><th class="num">11,933</th><th class="num">11,901</th><th class="num">10,117</th><th class="num">1,784</th><th class="num">10.6%</th><th class="num">2.2 pp</th></tr>
+  </table>
+  <p><strong>The test.</strong> The success measure is the share of customers who buy trousers or shoes within 8 weeks, contacted vs. control. The "natural rate" from the hold-out period is what the control group is expected to show. With 10,117 contacted and 1,784 held back, the test can detect a lift of <strong>2.2 percentage points</strong> overall (5% significance, 80% power), for example from 10.6% to 12.8%. Per group the detectable lift is 3.4 to 4.2 points. The target list with each customer's group and arm (contact or control) is written to <code>data/processed/campaign_target_list.csv</code>, which is not part of the repository.</p>
+  <p><strong>Repeat.</strong> Re-run every quarter. Customers who buy trousers leave the population, which is the point; the lapsing groups should be watched for customers coming back.</p>
+</div>
+
+<div class="box note">
+  <div class="label">Was grouping needed here?</div>
+  <p>Applied to the same 23,236 customers in scope, a plain rule ("active club member, bought in the last 90 days") picks 13,661 customers. That includes all 11,901 of ours plus 1,760 more, who come from the lapsing groups.</p>
+  <table>
+    <tr><th>Selection</th><th class="num">Customers</th><th class="num">Came back in 12 weeks</th><th class="num">Bought trousers / shoes</th></tr>
+    <tr><td>Segmentation: 3 recent groups + filters</td><td class="num">11,901</td><td class="num">40.0%</td><td class="num">10.6%</td></tr>
+    <tr><td>Plain rule</td><td class="num">13,661</td><td class="num">38.4%</td><td class="num">10.2%</td></tr>
+    <tr><td>Picked by the rule only</td><td class="num">1,760</td><td class="num">27.9%</td><td class="num">7.2%</td></tr>
+  </table>
+  <p>So the rule finds almost the same people, and the extra 1,760 are clearly weaker: they come back and convert less. The segmentation adds two things. It draws the recency line where the customers' own behaviour draws it, rather than at a round number. And it splits the target into three groups that need <strong>three different offers and channels</strong>, which a single rule does not do. If H&amp;M only wanted one email to everyone, the rule would almost do.</p>
+</div>
+<p class="code">Code: <code>segmentation/step10_targets.py</code> → <code>outputs/tables/step10_*.csv</code></p>
+
+<!-- ============================================================ -->
+<h2 id="limits">Limitations</h2>
+<ul>
+  <li><strong>"Only buys tops" means only at H&amp;M.</strong> A customer may buy all their trousers elsewhere. The data cannot tell, which is one more reason the test needs a control group.</li>
+  <li><strong>The natural rate is not a campaign effect.</strong> The 12-week outcome shows who moved by themselves. It says nothing about who would react to an offer; only the test can.</li>
+  <li><strong>Season and period.</strong> The outcome window is July to September 2020: summer, and during the pandemic. Shorts are not in the target, and summer depresses trouser sales, so natural rates in autumn would likely be higher.</li>
+  <li><strong>Prices are rescaled</strong> by H&amp;M, so only the price index (relative to the median item) is meaningful.</li>
+  <li><strong>Weak structure.</strong> The silhouette is about 0.22. Customers near a boundary could reasonably go either way; the groups are stable divisions of a smooth spread, not natural types.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="refs">References</h2>
+<ul class="muted">
+  <li>Dolnicar, S., Grün, B. and Leisch, F. (2018). <em>Market Segmentation Analysis: Understanding It, Doing It, and Making It Useful.</em> Springer.</li>
+  <li>Hennig, C. (2007). Cluster-wise assessment of cluster stability. <em>Computational Statistics &amp; Data Analysis</em>, 52(1), 258–271.</li>
+  <li>MacQueen, J. (1967). Some methods for classification and analysis of multivariate observations. <em>Proc. 5th Berkeley Symposium</em>, 281–297.</li>
+  <li>Milligan, G. W. and Cooper, M. C. (1988). A study of standardization of variables in cluster analysis. <em>Journal of Classification</em>, 5, 181–204.</li>
+  <li>Rousseeuw, P. J. (1987). Silhouettes: a graphical aid to the interpretation and validation of cluster analysis. <em>Journal of Computational and Applied Mathematics</em>, 20, 53–65.</li>
+  <li>Wedel, M. and Kamakura, W. A. (2000). <em>Market Segmentation: Conceptual and Methodological Foundations.</em> Kluwer.</li>
+  <li>Data: <a href="https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations">H&amp;M Personalized Fashion Recommendations</a>, Kaggle (2022).</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+selection,customers,bought_trousers_or_shoes_12w_pct,came_back_12w_pct
+Segmentation: 3 recent groups + filters,11901,10.6,40.0
+"Plain rule: club member, bought in last 90 days",13661,10.2,38.4
+Picked by the rule but not by the segmentation,1760,7.2,27.9

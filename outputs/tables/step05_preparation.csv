@@ -1,0 +1,7 @@
+column,log,median_before,max_before,capped_customers,share_at_zero_pct
+trips_per_month,True,0.293,4.806,227,0.0
+items_per_trip,True,2.25,27.0,117,0.0
+price_index,True,0.824,6.637,234,0.0
+online_share,False,0.944,1.0,0,18.9
+other_share,False,0.5,0.978,0,22.1
+recency_days,False,67.0,179.0,0,1.3

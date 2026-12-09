@@ -1,0 +1,8 @@
+rule,why,rows,removed
+Start,,31788324,0
+Article missing from the catalogue,Its category is unknown,,0
+Customer missing from the customer table,Cannot be described or contacted,,0
+"Price zero, negative or empty",Not a real sale,,0
+"Customer bought more than 50 items on one day (1,041 customers, all their rows)","Looks like a reseller or a shared account, not one household",,197757
+"Identical rows (same day, customer, article, price, channel): kept",The file has no quantity column. Two units bought together appear as two rows,,0
+Transactions left,,31590567,197757
